@@ -9,6 +9,7 @@ async function loadSiteContent() {
     const heroSectionEl = document.getElementById("heroSection");
     const heroTitleEl = document.getElementById("heroTitle");
     const heroTextEl = document.getElementById("heroText");
+    const justiceEl = document.getElementById("justiceScale");
 
     if (brandNameEl) brandNameEl.textContent = data?.brand?.name || "";
     if (brandLogoEl) {
@@ -23,6 +24,11 @@ async function loadSiteContent() {
       heroSectionEl.style.backgroundImage = `url('${data.hero.bg}')`;
       heroSectionEl.style.backgroundSize = "cover";
       heroSectionEl.style.backgroundPosition = "center";
+    }
+
+    if (justiceEl) {
+      justiceEl.src = data?.hero?.justice || "";
+      justiceEl.alt = "ترازوی عدالت";
     }
   } catch (err) {
     console.error("Content loading error:", err);
